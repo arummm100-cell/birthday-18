@@ -583,6 +583,102 @@ footer .heart {
     border-radius: 20px;
     display: block;
 }
+/* ANIMASI FOTO */
+.birthday-photo {
+    animation: photoFloat 4s ease-in-out infinite;
+    transition: .4s;
+}
+
+.birthday-photo:hover {
+    transform: scale(1.08) rotate(3deg);
+}
+
+@keyframes photoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+/* ANIMASI TEKS */
+.hero h1 {
+    animation: glowText 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+    from {
+        filter: drop-shadow(0 0 5px #f49ac2);
+    }
+    to {
+        filter: drop-shadow(0 0 20px #9fc5ff);
+    }
+}
+
+/* ANIMASI KARTU */
+.wish-card {
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+.wish-card:nth-child(even) {
+    animation-delay: 1s;
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* BALON ULANG TAHUN */
+.balloon {
+    position: fixed;
+    bottom: -180px;
+    width: 55px;
+    height: 70px;
+    border-radius: 50% 50% 45% 45%;
+    z-index: 4;
+    pointer-events: none;
+    animation: balloonFly linear forwards;
+    box-shadow: inset -8px -8px 15px rgba(0,0,0,.08);
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    height: 65px;
+    width: 1px;
+    background: #aaa;
+    top: 75px;
+    left: 50%;
+}
+
+@keyframes balloonFly {
+    0% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-55vh) rotate(8deg);
+    }
+    100% {
+        transform: translateY(-125vh) rotate(-8deg);
+    }
+}
+
 </style>
 </head>
 
@@ -618,7 +714,7 @@ footer .heart {
 <nav class="navbar">
 
     <div class="logo">
-        NINGRUM ♡ 18
+        ARUMM ♡ 18
     </div>
 
     <div class="nav-links">
@@ -899,8 +995,7 @@ footer .heart {
 
 <script>
 
-/* OPEN SURPRISE */
-
+//FUNGSI BUKA SURPRISE
 function openSurprise() {
 
     const opening = document.getElementById("opening");
@@ -910,6 +1005,18 @@ function openSurprise() {
 
     createConfetti();
     createHeart();
+
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
+    const disc = document.getElementById("disc");
+
+    music.src = "https://arummm100-cell.github.io/birthday-18/musik.mp3";
+    music.play().then(() => {
+        btn.textContent = "❚❚ Pause Music";
+        disc.classList.add("playing");
+    }).catch(error => {
+        console.log("Musik gagal diputar:", error);
+    });
 
 }
 
@@ -1157,6 +1264,82 @@ if (wishForm) {
 
 // Tampilkan ucapan saat web dibuka
 loadBirthdayWishes();
+
+/* BINTANG BERKILAU */
+function createStars() {
+    const stars = ["✨", "⭐", "💗", "🦋", "💙"];
+
+    setInterval(() => {
+        const star = document.createElement("div");
+
+        star.innerHTML =
+            stars[Math.floor(Math.random() * stars.length)];
+
+        star.style.position = "fixed";
+        star.style.top = "-30px";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.fontSize = (15 + Math.random() * 20) + "px";
+        star.style.pointerEvents = "none";
+        star.style.zIndex = "3";
+
+        document.body.appendChild(star);
+
+        star.animate([
+            {
+                transform: "translateY(0) rotate(0deg)",
+                opacity: 1
+            },
+            {
+                transform: "translateY(110vh) rotate(360deg)",
+                opacity: 0
+            }
+        ], {
+            duration: 5000 + Math.random() * 3000,
+            easing: "linear"
+        });
+
+        setTimeout(() => star.remove(), 8000);
+
+    }, 600);
+}
+
+createStars();
+
+/* BALON TERBANG */
+function createBalloons() {
+
+    const colors = [
+        "#ff9ecb",
+        "#a5caff",
+        "#c5a8ff",
+        "#ffffff",
+        "#ffcae3",
+        "#8ed8e8"
+    ];
+
+    setInterval(() => {
+
+        const balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+
+        balloon.style.left = Math.random() * 95 + "vw";
+
+        balloon.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        const duration = 8000 + Math.random() * 5000;
+
+        balloon.style.animationDuration = duration + "ms";
+
+        document.body.appendChild(balloon);
+
+        setTimeout(() => balloon.remove(), duration);
+
+    }, 900);
+}
+
+createBalloons();
 
 </script>
 
